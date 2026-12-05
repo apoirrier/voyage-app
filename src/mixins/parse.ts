@@ -14,7 +14,7 @@ export default {
                 caller.$router.push('/404');
             }
             else if(answer.code === 209) {
-                localStorage.removeItem("Parse/" + process.env.VUE_APP_PARSE_APP_ID + "/currentUser");
+                localStorage.removeItem("Parse/" + import.meta.env.VUE_APP_PARSE_APP_ID + "/currentUser");
                 VueSimpleAlert.alert("Rechargement de la page", "Session expirée", "error").then(() => {
                     location.reload();
                 });
