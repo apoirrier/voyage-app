@@ -3,8 +3,10 @@
 </template>
 
 <script>
-import showdown from "showdown";
+import MarkdownIt from "markdown-it";
 import { defineComponent } from 'vue';
+
+const markdown = new MarkdownIt();
 
 export default defineComponent({
     name: "EditableMarkdown",
@@ -13,8 +15,7 @@ export default defineComponent({
     },
     computed: {
         renderedHtml() {
-            const converter = new showdown.Converter();
-            const unsafeData = converter.makeHtml(this.inputData);
+            const unsafeData = markdown.render(this.inputData || '');
             return this.$sanitize(unsafeData);
         }
     }
